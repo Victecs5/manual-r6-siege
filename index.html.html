@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="Manual tático de Rainbow Six Siege com capítulos, progresso e vídeos incorporados.">
+<title>Manual do Operador: Rainbow Six Siege do zero ao bom</title>
+<meta name="claude:search" content="Livro virtual em capítulos para aprender Rainbow Six Siege: configuração, miras, fundamentos, posições, operadores, armas e plano de treino. Cada lição tem um botão que abre vídeos no YouTube. Também chamado de curso, guia ou tutorial de R6.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Newsreader:wght@400;600&display=swap">
+
+<style id="siege-tactical-theme">
+:root{
+  --bg:#071321;--panel:#0d2034;--panel2:#102a43;--ink:#edf7ff;--mute:#9bb5ca;
+  --line:#285071;--grid:rgba(90,174,224,.10);--acc:#38b9f4;
+  --acc-ink:#04111d;--ok:#6de0c0;color-scheme:dark
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{
+ margin:0;background-color:var(--bg);color:var(--ink);
+ font:18px/1.62 "Arial",sans-serif;position:relative;isolation:isolate;
+ background-image:
+  radial-gradient(ellipse at 50% -18%,rgba(35,147,214,.34),transparent 54%),
+  linear-gradient(130deg,rgba(5,16,30,.97),rgba(8,31,53,.94) 48%,rgba(4,17,32,.98)),
+  repeating-linear-gradient(0deg,transparent 0 47px,var(--grid) 48px),
+  repeating-linear-gradient(90deg,transparent 0 47px,var(--grid) 48px);
+ background-attachment:fixed
+}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.72;
+ background:
+  linear-gradient(118deg,transparent 0 17%,rgba(48,174,235,.08) 17.1% 17.35%,transparent 17.45% 78%,rgba(48,174,235,.07) 78.1% 78.3%,transparent 78.4%),
+  repeating-linear-gradient(135deg,transparent 0 115px,rgba(105,194,239,.035) 116px 117px,transparent 118px 230px),
+  radial-gradient(circle at 86% 28%,transparent 0 105px,rgba(66,177,232,.10) 106px 107px,transparent 108px 145px,rgba(66,177,232,.06) 146px 147px,transparent 148px)}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 64px}
+header{position:relative;padding:38px 28px 27px;margin:0 0 18px;overflow:hidden;
+ border:1px solid #36739a;background:linear-gradient(112deg,rgba(13,43,69,.98),rgba(7,24,43,.96) 62%,rgba(13,57,86,.92));
+ box-shadow:0 22px 60px rgba(0,0,0,.48),inset 0 1px rgba(157,222,255,.12)}
+header:before{content:"RAINBOW SIX // TACTICAL DATABASE     •     FIELD MANUAL";display:block;
+ color:#62cafa;font:800 .7rem/1.2 Arial,sans-serif;letter-spacing:.22em;margin-bottom:20px}
+header:after{content:"R6";position:absolute;right:30px;top:-28px;color:rgba(95,190,241,.075);
+ font:900 clamp(8rem,22vw,15rem)/1 Arial,sans-serif;letter-spacing:-.12em;pointer-events:none}
+h1{position:relative;z-index:1;font:900 clamp(2rem,6vw,3.65rem)/.98 Arial,sans-serif;text-transform:uppercase;
+ letter-spacing:-.055em;margin:0 0 15px;text-shadow:0 4px 24px #000}
+.sub{position:relative;z-index:1;color:#b9d6e9;max-width:58ch;margin:0}
+.bar{display:flex;gap:12px;align-items:center;margin:24px 0 0;position:relative;z-index:1;
+ font:700 .78rem Arial,sans-serif;color:#a9c6db;text-transform:uppercase;letter-spacing:.08em}
+.track{flex:1;height:6px;background:#173b59;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#168ed0,#6bd9ff);transition:width .3s}
+nav{display:flex;gap:8px;overflow-x:auto;padding:11px 0 16px;position:sticky;top:0;z-index:5;
+ background:rgba(5,19,34,.94);backdrop-filter:blur(14px);border-bottom:1px solid #245477}
+nav button{flex:none;font:800 .8rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.055em;
+ padding:12px 15px;border:1px solid #2d6286;background:linear-gradient(180deg,#123451,#0b2239);color:#d9efff;border-radius:2px;cursor:pointer;transition:.18s}
+nav button:hover{border-color:#62cafa;background:#16476a}
+nav button[aria-current="true"]{background:linear-gradient(135deg,#55cafa,#168bc9);color:#041522;border-color:#8cddff;box-shadow:0 0 20px rgba(56,185,244,.22)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7bd9ff;outline-offset:3px}
+.chap{position:relative;background:linear-gradient(145deg,rgba(13,34,54,.98),rgba(8,25,43,.98));
+ box-shadow:0 20px 60px rgba(0,0,0,.42);border:1px solid #2b5878;border-top:3px solid #39baf3;border-radius:2px;padding:28px 26px}
+.chap:before{content:"OPERATION BRIEFING";display:block;color:#54bce9;font:800 .65rem Arial,sans-serif;letter-spacing:.2em;margin-bottom:14px}
+.chap h2{font:900 clamp(1.5rem,4vw,2.1rem)/1.1 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.03em;margin:0 0 8px}
+.intro{color:#a8c4d9;margin:0 0 18px;max-width:62ch}
+.lesson{border-top:1px solid #244966;padding:21px 0;position:relative}
+.lesson h3{font:800 1.12rem/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.025em;margin:0 0 10px;color:#e6f5ff}
+.lesson p{margin:0 0 10px;max-width:72ch}.lesson ul{margin:0 0 12px;padding-left:22px;max-width:72ch}
+.lesson li::marker{color:#4cc4f7}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.vid,.watch{display:inline-block;background:linear-gradient(135deg,#5bd0ff,#168fcf);color:#031522!important;
+ font:800 .82rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.045em;padding:11px 15px;border-radius:2px;text-decoration:none;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.vid:hover,.watch:hover{filter:brightness(1.12)}
+.done{display:flex;gap:8px;align-items:center;font:700 .82rem Arial,sans-serif;color:#a8c4d9;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:#38b9f4}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:23px}
+.pager button{font:800 .82rem Arial,sans-serif;text-transform:uppercase;padding:11px 15px;border-radius:2px;
+ border:1px solid #42b9ef;background:rgba(12,43,67,.65);color:#72d2ff;cursor:pointer}
+.pager button:hover{background:#16496b}
+.player{position:relative;border:1px solid #36749a;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 1px rgba(64,177,231,.08);
+ aspect-ratio:16/9;width:100%;max-width:760px;margin:12px 0 13px;background:#020a12;overflow:hidden}
+.player:after{content:"LIVE FEED // VIDEO BRIEFING";position:absolute;left:0;top:0;padding:5px 9px;background:rgba(5,26,43,.88);color:#7bd8ff;font:700 .58rem Arial,sans-serif;letter-spacing:.14em;pointer-events:none}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.alt{font-size:.82rem;color:#9bb5ca;margin:0 0 12px}.alt a{color:#65cafa}
+.credits{margin:24px 2px 0;padding:18px 20px;border:1px solid #234b68;border-left:3px solid #38b9f4;
+ background:linear-gradient(100deg,rgba(12,39,62,.9),rgba(7,24,41,.72));color:#9bb8cc;font-size:.8rem;line-height:1.65}
+.credits strong{color:#cceeff;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:600px){.wrap{padding:10px 9px 34px}header{padding:27px 17px 21px}.chap{padding:20px 14px}body{font-size:16px}.player{max-width:100%}nav{top:0}header:after{right:8px;top:0}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Manual do Operador</h1>
+<p class="sub">Rainbow Six Siege do zero ao bom. Briefing tático, sete capítulos e vídeos incorporados em cada lição.</p>
+<div class="bar"><span id="count">0 de 0 lições</span><div class="track"><div class="fill" id="fill"></div></div></div>
+</header>
+<nav id="nav" aria-label="Capítulos"></nav>
+<main id="main" class="chap" aria-live="polite"></main>
+<footer class="credits">
+<strong>Projeto independente criado por Victecs</strong><br>
+Manual desenvolvido para fins educacionais e de consulta pessoal, sem finalidade comercial ou monetização. Os vídeos incorporados, seus conteúdos e respectivos direitos pertencem aos criadores e canais originais no YouTube. Este projeto não reivindica autoria sobre esses materiais e não possui vínculo oficial com a Ubisoft ou com os criadores dos vídeos.
+</footer>
+</div>
+<script>
+var C=[
+{id:"config",t:"Configuração",i:"Antes de treinar, deixe o jogo trabalhando a seu favor.",L:[
+{t:"Vídeo e desempenho",b:"<ul><li>FOV em 90, o máximo: você enxerga mais do mapa.</li><li>Proporção 16:9 e resolução nativa do monitor.</li><li>V-Sync desligado e FPS estável, mesmo que precise baixar os gráficos.</li></ul>",q:"rainbow six siege best settings fov 90 fps",v:"e9yTj1vmDUE"},
+{t:"Áudio",b:"<p>Som é metade do jogo. Use fone, abaixe música e efeitos de menu, e deixe passos e gadgets bem audíveis. Com bom áudio você descobre onde o inimigo está antes de vê-lo.</p>",q:"rainbow six siege audio settings footsteps headphones",v:"5rJtU9Jaie8"},
+{t:"Sensibilidade",b:"<ul><li>Ponto de partida: 800 DPI, sensibilidade geral entre 8 e 12.</li><li>Mira (ADS) um pouco abaixo da geral. Se erra tiro de longe, abaixe.</li><li>Ao achar uma sens boa, pare de trocar. Consistência cria memória muscular.</li></ul>",q:"rainbow six siege best sensitivity settings",v:"H8fUv19o-Ik"},
+{t:"Miras e retículo",b:"<ul><li>O jogo não tem editor de mira: o formato vem da luneta da arma. Você escolhe a cor (ciano, verde ou amarelo, que contrastem com os mapas) e deixa a opacidade em 100%.</li><li>Miras de 1.5x ou 2.0x servem na maioria das armas. Holo e red dot dão visão mais limpa.</li><li>Zoom alto só em armas de longo alcance. Teste tudo no Terrorist Hunt.</li></ul>",q:"rainbow six siege best scopes reticle settings",v:"VSJIdjLgGRY"}]},
+{id:"fundamentos",t:"Fundamentos",i:"O que separa quem joga bonito de quem ganha round.",L:[
+{t:"Game sense",b:"<p>Saber onde o inimigo provavelmente está, o que ele quer fazer e em que ponto do round vocês estão. Antes de cada round, pergunte: onde eu seria encontrado?</p>",q:"rainbow six siege game sense tips",v:"1vPh5ZWJx88"},
+{t:"Posicionamento e crouch-peek",b:"<p>Mostre o mínimo de corpo possível. Peeke agachado, varie os ângulos e evite ficar em posição óbvia. Quem repete o mesmo ângulo morre pro mesmo cara.</p>",q:"rainbow six siege crouch peek off angles",v:"Uxvj5Ql2_fk"},
+{t:"Informação e callouts",b:"<p>Use drones e câmeras, e avise a equipe de forma curta: quem, onde, quantos. Quem tem informação ganha o round.</p>",q:"rainbow six siege callouts map guide",v:"nHSsHKQo3Xk"},
+{t:"Trade e jogo em equipe",b:"<p>Fique perto o bastante para vingar a morte do parceiro. Troca de morte mantém o round vivo e quebra o ritmo do adversário.</p>",q:"rainbow six siege trading teamwork",v:"C0Kofk-6Z2w"},
+{t:"Mira e recuo",b:"<p>Primeiro a altura da mira na cabeça, depois o controle de recuo. Atire em rajadas curtas e controladas, não segure o gatilho.</p>",q:"rainbow six siege aim recoil control",v:"sLWp9_xVVcQ"}]},
+{id:"posicoes",t:"Posições",i:"Cada função tem um trabalho. Escolha o seu.",L:[
+{t:"Ataque",b:"<ul><li>Hard breacher: abre paredes reforçadas.</li><li>Entry fragger: entra primeiro e abre caminho.</li><li>Intel: localiza os defensores.</li><li>Suporte: dá cobertura e utilitário.</li><li>Flank: pega pelas costas, só funciona com sincronia.</li></ul>",q:"rainbow six siege attacker roles guide",v:"Fs3iKZiIP9w"},
+{t:"Defesa",b:"<ul><li>Anchor: segura o objetivo.</li><li>Roamer: circula, atrasa e pega flank. Exige leitura de jogo.</li><li>Intel e anti-gadget: câmeras e proteção contra hard breach.</li><li>Suporte: reforço e cura para o anchor.</li></ul>",q:"rainbow six siege defender roles anchor roamer",v:"srQUi71Saos"}]},
+{id:"mapas",t:"Defesa por mapa",i:"Os 15 mapas do ranked na Y11S4. A Ubisoft diz que a rotação não muda até o fim da temporada. Resumo em português de setups verificados em dezembro de 2026 pelo R6 Prep, com os nomes das salas em inglês, como no jogo. Teste cada setup numa partida custom antes de usar.",L:[{t:"Princípios que valem em todos os mapas",b:"<ul><li>Reforce as paredes de fora e as que dão linha direta para o plant.</li><li>Dispute espaço fora do site, gaste tempo e só então recue em camadas.</li><li>Use rotações (buracos em que você passa) para ligar as posições e fazer retake.</li><li>Hatches reforçados protegem o site de baixo. Piso mole abre jogo vertical para o atacante.</li><li>Não reforce a parede do breach se isso der um plant seguro ao atacante.</li><li>Glossário: headhole é buraco na altura da cabeça, foothole é buraco no chão, high hole é buraco alto, bom para jogar utilitário.</li></ul>"},
+{t:"Bank",u:"https://www.r6prep.com/defender/site-setups/bank",b:"<p>Ideia central: gaste tempo no andar de cima e recue pelos hatches para os crossfires de baixo.</p><ul><li><b>2F CEO:</b> cinco posições (Janitor, Stock, Meeting, Trump e E3) se cobrem. As duas paredes do CEO ficam reforçadas e headholes pegam quem empurra o Curve.</li><li><b>Basement Lockers/CCTV:</b> jogado como bunker. A parede do plant padrão é reforçada, para exigir hard breach, e a de trás da bomba fica mole. Perca tempo em cima (Server, Open Area, elevador E1) e desça pelos hatches.</li><li><b>1F Staff Room/Open Area:</b> três paredes da Kitchen reforçadas e a quarta com buraco. Footholes cobrem Electrical e Printer. Dois jogadores disputam a 2F (Janitor e Trump) e depois recuam.</li></ul>"},
+{t:"Border",u:"https://www.r6prep.com/defender/site-setups/border",b:"<p>Ideia central: CCTV, Armory e East stairs formam a espinha do mapa. Perder o CCTV cedo tira sua leitura de todos os sites. Comunicação importa mais que gadget.</p><ul><li><b>2F Armory Lockers/Archives:</b> site de crossfire. As linhas longas pedem um jogador fora, no 90 ou no Fountain, e o Archives precisa de cobertura contra smoke, flash e plant rápido. A East stairs é o flanco que decide quanto tempo você ganha.</li><li><b>1F Bathroom/Tellers:</b> site em camadas. CCTV e Armory ganham tempo, depois todos recuam pelo Fountain fechando as paredes. A East stairs na 2F é o ponto para queimar relógio.</li><li><b>1F Ventilation Room/Workshop:</b> o site mais largo. Segure em cima, mas mantenha o drop aberto. Quando os hatches caírem, abra mão do andar de cima.</li></ul>"},
+{t:"Calypso Casino",u:"https://www.r6prep.com/defender/site-setups/calypso-casino",b:"<p>Ideia central: disputar as bordas, gastar tempo e recuar. Mapa novo e largo, o que mais exige leitura de jogo.</p><ul><li><b>2F Cigar Room/Pool:</b> paredes duplas do Lobby e as de fora da Kitchen reforçadas. Barista tem reforço à esquerda e rotação à direita. Dá para perder tempo na Aqua stairs antes de cair.</li><li><b>Basement CCTV/Vault Checkpoint:</b> os cinco ficam embaixo. As duas paredes do Vault são as mais importantes e merecem wall denial. Os dois hatches e as paredes do Manager são reforçados para frear o push pela Green stairs.</li><li><b>1F Blackjack/Poker:</b> duas paredes de fora reforçadas e rotação para Secret. High holes dão C4 no plant fundo do Bar. A parede do Bathroom dá cobertura para o smoke negar o breach.</li><li><b>1F Bar/Betting:</b> paredes para o Janitor reforçadas e uma rotação na parede do Wine para segurar as janelas do spawn. Estenda para Roulette e Bathroom em vez de selar as duas salas.</li></ul>"},
+{t:"Chalet",u:"https://www.r6prep.com/defender/site-setups/chalet",b:"<ul><li><b>2F Master/Office:</b> Mezzanine, topo da Blue stairs e Office formam o crossfire principal. A parede do Solarium é reforçada como posição de luta, e uma parede do Office fica aberta com headholes para apoiar o Mezzanine.</li><li><b>1F Bar/Gaming Room:</b> bunker. A parede esquerda do Stock é reforçada contra a janela de Games, e as duas paredes do Office de cima são duplamente reforçadas, deixando uma só porta para vigiar.</li><li><b>1F Kitchen/Dining Room:</b> ganho de cima. As duas paredes do Dining e a do Trophy são reforçadas com footholes e headholes, e um half-wall no Office tem buracos verticais para o site.</li><li><b>Basement Wine Cellar/Snowmobile Garage:</b> paredes do Snowmobile e hatches de Dining e Connector reforçados. A parede do breach fica mole, com headholes, porque reforçá-la daria um plant seguro.</li></ul>"},
+{t:"Club House",u:"https://www.r6prep.com/defender/site-setups/club-house",b:"<p>Ideia central: fundamentos. Reforce as paredes de fora, ligue cada posição com rotações e segure cada zona até o atacante precisar executar de verdade.</p><ul><li><b>Basement Church/Arsenal Room:</b> bunker simples. As três paredes da Church, a do meio, a Blue, as duas Dirt e os hatches Kitchen, Stock e Moto são reforçados. O Box 3 é a posição âncora e o Dirt deve ser segurado enquanto ainda é cinco contra cinco.</li><li><b>2F Gym/Bedroom:</b> rotação junto às janelas, parede do Gym reforçada com footholes e rotação para o jogador que nega a parede. Estenda para um bunker no Cash e para a Red stairs.</li><li><b>2F CCTV/Cash Room:</b> a parede do meio sob a Red é reforçada para continuar jogando Red depois de perder o lado Master. Um jogador gasta tempo no Rafters, um segura o piso de baixo e um estende para o Master para atirar em drones.</li></ul>"},
+{t:"Coastline",u:"https://www.r6prep.com/defender/site-setups/coastline",b:"<p>Ideia central: o mapa se apoia no andar de cima. As paredes VIP reforçadas seguram os dois sites da 2F.</p><ul><li><b>2F Hookah Lounge/Billiards Room:</b> rotação à direita com headholes segura o buraco do 90. Uma parede reforçada ao lado deixa pressionar o Aqua e negar o plant padrão sem levar tiro pelo 90. Footholes no Aqua tiram a cobertura do atacante.</li><li><b>1F Kitchen/Service Entrance:</b> parte da defesa fica no andar de cima. As paredes VIP são reforçadas para o atacante não abrir o piso e jogar vertical. Footholes nas paredes da Kitchen pegam o push vindo do Lobby.</li><li><b>2F Penthouse/Theater:</b> as paredes VIP e a do 90 são reforçadas, porque a do 90 mole expõe a porta do Theater a wallbangs. A rotação do Penthouse vai à direita, onde a ponte externa não a vê.</li></ul>"},
+{t:"Consulate",u:"https://www.r6prep.com/defender/site-setups/consulate",b:"<p>Ideia central: defesa vertical. Todo site pode ser defendido do andar de cima, e o lado Admin da 2F existe para queimar tempo antes de recuar. Os buracos no piso valem tanto quanto as paredes.</p><ul><li><b>2F Consul Office/Meeting Room:</b> as duas paredes do CEO são reforçadas, para ninguém ser atingido pela janela do Bathroom. A parede Yellow fica mole para disputar Bathroom e Spiral. O hatch aberto deixa alguém de baixo parar o plant da janela do CEO.</li><li><b>1F Exposition Room/Piano Room:</b> dois jogadores dentro e o resto em cima. Uma rotação grande na parede Yellow deixa quem está no Lounge pegar o drop do hatch do Piano. Em cima, buracos verticais cobrem o pulo da janela e os plants.</li><li><b>Basement Cafeteria/Garage:</b> as duas paredes do Garage e a do corredor dos Lockers são reforçadas. Rotações ligam Kitchen, Security e Storage para retake, e os hatches do Computer e dos Lockers são reforçados.</li></ul>"},
+{t:"Fortress",u:"https://www.r6prep.com/defender/site-setups/fortress",b:"<p>Ideia central: o mapa favorece o atacante quando ele ganha espaço. Dispute Old Tower e New Tower cedo, depois recue em camadas.</p><ul><li><b>2F Bathroom/Commander’s Office:</b> parede do Office com rotação à direita e reforço à esquerda. Uma rotação para a Old Tower deixa atirar em drones antes de selá-la. O Bedroom não aceita plant, então fica aberto para pressionar.</li><li><b>2F Dormitory/Games Room:</b> fácil de cercar, então as duas pontas precisam ser disputadas. Rotação para a Old Tower e uma parede reforçada com rotação no corredor atrás formam um bom lugar para perder tempo.</li><li><b>1F Waiting Room/Cafeteria:</b> o mais difícil dos três. A parede da Infirmary fica aberta, as três do Oven e as duplas do Hammam são reforçadas e um defensor segura o Fountain. Um ou dois em cima mantêm o hatch aberto e descem antes de serem limpos.</li><li><b>1F Hammam/Sitting Room:</b> a fonte não traz descrição em texto deste site, só screenshots. Use o botão abaixo para ver as imagens.</li></ul>"},
+{t:"Kafe Dostoyevsky",u:"https://www.r6prep.com/defender/site-setups/kafe-dostoyevsky",b:"<p>Ideia central: camadas. Perca tempo no 3F, desça por etapas e deixe o atacante executar com vertical no tempo que sobrar.</p><ul><li><b>3F Bar/Cocktail Lounge:</b> a defesa gira em torno de disputar Cigar e Piano. A parede C1 reforçada é a posição principal, com rotação ao lado. As duas paredes do Ticket são reforçadas para funilar o atacante por Cigar.</li><li><b>2F Reading Room/Fireplace Hall:</b> as duas paredes do Reading são reforçadas e o Laundry recebe high holes em vez de rotação. Em cima, duas paredes do Stacks e a C1 são reforçadas para gastar tempo no 3F e vigiar a porta do Reading pelo piso.</li><li><b>1F Kitchen Service/Kitchen Cooking:</b> os cinco ficam embaixo e estendem na horizontal. A Bakery é reforçada à esquerda, com rotação à direita. A Freezer fica mole, com buracos baixos e altos, para lutar contra o Garage e o drop do hatch.</li></ul>"},
+{t:"Kanal",u:"https://www.r6prep.com/defender/site-setups/kanal",b:"<p>Ideia central: segurar contra as pontes e escadas que alimentam cada site, com rotações onde essas abordagens não as veem.</p><ul><li><b>2F Server Room/Radar Room:</b> duas paredes reforçadas e uma terceira com footholes para segurar a Red stairs, o pulo e o push da ponte. A rotação vai à direita, onde a ponte não a vê. Buracos para a ponte dão pressão e surpresa.</li><li><b>Basement Kayaks/Supply Room:</b> duas paredes reforçadas e rotação à esquerda com reforço ao lado. Das duas paredes para o Scuba, a esquerda é reforçada e a direita tem headholes. Os dois hatches são reforçados.</li><li><b>1F Security Room/Map Room:</b> as paredes do andar de cima são reforçadas. Um hatch fica reforçado e o outro mole, para descer e segurar de baixo. No site, três paredes reforçadas com rotação, e footholes vigiam a Green stairs.</li></ul>"},
+{t:"Lair",u:"https://www.r6prep.com/defender/site-setups/lair",b:"<p>Ideia central: Lair se joga de cima. Operations ancora todo hold da 2F e os dois sites baixos são vencidos controlando o piso acima.</p><ul><li><b>2F Master Office/R6 Room:</b> Operations é o ponto forte: parede esquerda reforçada, headholes à direita, e dali você gasta tempo antes de recuar. As paredes internas do Mask são duplamente reforçadas e as do Bathroom também.</li><li><b>Basement Lab Support/Lab:</b> dois defensores roamam em cima e três ficam no site. A parede do Missile fica fechada para forçar o atacante pelo corredor do Missile, em crossfire. O Armory é reforçado em três lados e disputado cedo.</li><li><b>1F Bunks/Briefing:</b> vencido pelo andar de cima. Duas paredes de fora e as do pilar Green são reforçadas, e quatro defensores ficam na 2F com o mesmo setup de Operations e Bridge. Buracos verticais cobrem o plant do pilar e o breach.</li></ul>"},
+{t:"Nighthaven Labs",u:"https://www.r6prep.com/defender/site-setups/nighthaven-labs",b:"<p>Ideia central: o mapa é decidido nas paredes IT da 2F. Dispute IT e Rafters cedo, depois recue para um bunker e jogue trades.</p><ul><li><b>2F Command Center/Servers:</b> o site mais defensável. As duas paredes do IT ficam fechadas, com wall denial, pelo maior tempo possível. O Rafters tem rotação para perder tempo e um reforço guardado para selá-lo depois.</li><li><b>Basement Assembly/Tank:</b> as três paredes de fora e todos os hatches são reforçados. Buracos para Exo e Cargo deixam disputar as duas escadas de dentro do site, e o Storage em cima vale pelos buracos verticais no plant.</li><li><b>1F Storage/Control Room:</b> as paredes de fora do Garage são reforçadas e rotações ligam Control, Cargo e Storage. A 2F é montada como no Servers e segurada por cerca de um minuto e meio antes de recuar.</li><li><b>1F Kitchen/Cafeteria:</b> o canto do Cafeteria é o ponto forte contra a janela da Kitchen. O topo da Lobby stairs é a posição que impede o jogo vertical do atacante.</li></ul>"},
+{t:"Oregon",u:"https://www.r6prep.com/defender/site-setups/oregon",b:"<p>Ideia central: divida os cinco entre os andares em vez de empilhar todos em um. Quem fica em cima justifica o lugar descendo quando o andar de baixo precisa.</p><ul><li><b>2F Kids’ Dorms/Dorms Main Hall:</b> três defensores em cima e dois embaixo. A rotação fica à esquerda, fora da vista da Big window, e os hatches de Attic e Kids ficam abertos para ouvir e rotacionar.</li><li><b>Basement Laundry Room/Supply Room:</b> site de crossfire. Elbow é reforçado à direita e há rotação à esquerda. High holes vigiam a escada da torre, todos os hatches são reforçados e o Freezer fica aberto com buracos.</li><li><b>1F Meeting Hall/Kitchen:</b> três defensores embaixo e dois em cima. Linhas pela parede Security vigiam a porta da Kitchen, e em cima o setup do Kids volta com os hatches abertos.</li><li><b>1F Kitchen/Dining Hall:</b> um jogador fica no topo da Small Tower. As duas paredes do Dining são reforçadas, e high holes na Kitchen alinham com o plant padrão pelo hatch aberto.</li></ul>"},
+{t:"Outback",u:"https://www.r6prep.com/defender/site-setups/outback",b:"<p>Ideia central: abra rotações para os corredores ao redor de cada site, para fazer retake e disputar espaço em vez de esperar atrás do plant.</p><ul><li><b>2F Laundry/Piano Room:</b> a rotação entre os sites vai à direita, com cobertura do Bull. A parede ao lado da bomba é reforçada e high holes seguram o breach. Uma rotação pequena para o corredor permite retake e segurar o Master.</li><li><b>2F Party Room/Office:</b> três paredes do Party Room reforçadas. Headholes seguram o Games e pressionam o push vindo do Bull, e footholes seguram a escada da Garage.</li><li><b>1F Green Bedroom/Red Bedroom:</b> uma rotação liga os dois quartos e outra leva ao corredor, com o lado esquerdo reforçado. Headholes seguram o hatch. Em cima, dois reforços no Bunks barram o jogo vertical e uma rotação ao Piano deixa um roamer perder tempo.</li></ul>"},
+{t:"Villa",u:"https://www.r6prep.com/defender/site-setups/villa",b:"<p>Ideia central: estenda, troque espaço por tempo e recuse em camadas. O porão quase não tem vertical e funciona como bunker de cinco jogadores.</p><ul><li><b>2F Aviator Room/Games Room:</b> o site mais forte. As paredes principais para o Games são duplamente reforçadas, com footholes ao lado. No Aviator, uma parede é reforçada e a outra tem headholes. Statuary e Trophy servem de extensão por cerca de um minuto.</li><li><b>2F Trophy Room/Statuary Room:</b> mais difícil de segurar. A triple wall do Statuary decide o site, então mantenha-a fechada se puder. Bathroom e closet reforçados deixam disputar a janela do Master.</li><li><b>Basement Art Storage/Old Office:</b> site novo, do retrabalho. As duas paredes de fora do Garage são reforçadas, as duas do Old Office são as mais fortes e valem ficar fechadas, e todos os hatches são reforçados. O Art Storage é o plant padrão provável.</li><li><b>1F Dining Room/Kitchen:</b> a fonte traz só screenshots para este site, sem texto. Use o botão abaixo.</li></ul>"}]},
+{id:"operadores",t:"Operadores",i:"Domine poucos antes de querer todos.",L:[
+{t:"Ataque para começar",b:"<p>Sledge, Ace, Thatcher e Hibana. São úteis e perdoam erros. Aprenda dois bem antes de trocar.</p>",q:"rainbow six siege best attackers beginners",v:"naYy2W55JL4"},
+{t:"Defesa para começar",b:"<p>Rook, Mute, Jäger, Kaid e Azami. Protegem o time sem exigir mecânica difícil.</p>",q:"rainbow six siege best defenders beginners",v:"3bHUZPw2J8c"},
+{t:"Quando evoluir",b:"<p>Thermite, Jackal, Dokkaebi, Goyo, Aruni e Bandit pedem mais leitura de jogo. Confira a tier list da temporada, porque o meta muda.</p>",q:"rainbow six siege operator tier list current season",v:"my7nw6jaOyU"}]},
+{id:"armas",t:"Armas",i:"Não existe arma perfeita, existe a que você controla.",L:[
+{t:"Como escolher",b:"<ul><li>Prefira recuo controlável.</li><li>Boas para iniciantes (variam por operador): R4-C, C8-SFW, AK-12 e Vector .45.</li><li>Tenha uma secundária confiável e saiba usá-la.</li></ul>",q:"rainbow six siege best weapons beginners",v:"GXE_rLq4bkY"},
+{t:"Acessórios",b:"<p>Empunhadura vertical ou angular ajuda no recuo. Combine com mira 1.5x, 2.0x ou holo, e teste até sentir conforto.</p>",q:"rainbow six siege best attachments grip barrel",v:"H3QF3BZcFxs"}]},
+{id:"treino",t:"Plano de treino",i:"Prática com rotina vence talento sem rotina.",L:[
+{t:"Rotina diária",b:"<p>20 a 30 minutos de mira e recuo: Aim Lab, Kovaak’s ou Terrorist Hunt. Pouco por dia rende mais que muito de vez em quando.</p>",q:"rainbow six siege aim training routine",v:"HeHxDsMmkYE"},
+{t:"Estudo semanal",b:"<p>Assista partidas de profissionais e observe posicionamento, não só a mira. Aprenda um mapa por vez, com callouts e paredes destrutíveis.</p>",q:"rainbow six siege pro league gameplay analysis",v:"A9zRxKvOpiM"},
+{t:"Revise suas mortes",b:"<p>Depois de jogar, pergunte: por que morri? Fiquei exposto? Faltou informação? Jogue em squad fixo quando puder, a comunicação melhora o resultado.</p>",q:"rainbow six siege vod review how to improve",v:"3MrT8Ccqaik"}]}
+];
+var S={},cur=0,nav=document.getElementById("nav"),main=document.getElementById("main");
+try{S=JSON.parse(localStorage.getItem("siege-done")||"{}")}catch(e){S={}}
+function save(){try{localStorage.setItem("siege-done",JSON.stringify(S))}catch(e){}}
+function total(){return C.reduce(function(a,c){return a+c.L.length},0)}
+function prog(){var n=Object.keys(S).filter(function(k){return S[k]}).length,t=total();
+document.getElementById("count").textContent=n+" de "+t+" lições";document.getElementById("fill").style.width=(n/t*100)+"%"}
+function go(i,noHash){cur=i;if(!noHash)location.hash=C[i].id;render()}
+function player(l){
+  if(!l.v) return "";
+  var id=encodeURIComponent(l.v);
+  var title=String(l.t).replace(/&/g,"&amp;").replace(/"/g,"&quot;");
+  var url="https://www.youtube.com/watch?v="+id;
+  return "<div class=\"player\"><iframe src=\"https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1\" title=\""+title+"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe></div><p class=\"alt\">Vídeo incorporado do YouTube. A reprodução exige conexão com a internet.</p>";
+}
+function render(){var c=C[cur];nav.innerHTML="";
+C.forEach(function(x,i){var b=document.createElement("button");b.textContent=x.t;if(i===cur)b.setAttribute("aria-current","true");b.onclick=function(){go(i)};nav.appendChild(b)});
+var h="<h2>"+c.t+"</h2><p class=\"intro\">"+c.i+"</p>";
+c.L.forEach(function(l,j){var k=c.id+"-"+j;
+h+="<section class=\"lesson\"><h3>"+l.t+"</h3>"+l.b+player(l)+"<div class=\"row\"><a class=\"vid\" target=\"_blank\" rel=\"noopener\" href=\""+(l.u||"https://www.youtube.com/results?search_query="+encodeURIComponent(l.q))+"\">"+(l.u?"Ver screenshots dos setups":"Mais vídeos sobre o tema")+"</a><label class=\"done\"><input type=\"checkbox\" data-k=\""+k+"\""+(S[k]?" checked":"")+"> Concluí esta lição</label></div></section>"});
+h+="<div class=\"pager\"><button id=\"prev\""+(cur===0?" hidden":"")+">Capítulo anterior</button><button id=\"next\""+(cur===C.length-1?" hidden":"")+">Próximo capítulo</button></div>";
+main.innerHTML=h;
+main.querySelectorAll("input").forEach(function(el){el.onchange=function(){S[el.dataset.k]=el.checked;save();prog()}});
+var p=document.getElementById("prev"),n=document.getElementById("next");
+if(p)p.onclick=function(){go(cur-1);scrollTo(0,0)};if(n)n.onclick=function(){go(cur+1);scrollTo(0,0)};prog()}
+function fromHash(){var h=location.hash.slice(1),i=C.findIndex(function(c){return c.id===h});cur=i<0?0:i;render()}
+addEventListener("hashchange",fromHash);fromHash();
+</script>
+</body>
+</html>
